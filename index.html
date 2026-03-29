@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Coins | TikTok</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f8f8; color: #161823; font-family: 'Proxima Nova', 'Arial', sans-serif; }
+        
+        /* The specific TikTok Yellow/Gold */
+        .tt-yellow { background-color: #face15; border: 1.5px solid #d4a017; }
+        
+        /* The specific TikTok Red */
+        .tt-red-btn { background-color: #fe2c55; color: white; transition: background 0.2s; }
+        .tt-red-btn:hover { background-color: #ef2950; }
+        .tt-red-btn:disabled { background-color: #facad4; cursor: not-allowed; }
+
+        .sidebar { background-color: #ffffff; border-left: 1px solid #ebebeb; }
+        
+        .package-card { 
+            border: 1px solid #ebebeb; 
+            border-radius: 8px; 
+            background: white;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .package-card:hover { background-color: #f1f1f2; }
+        .package-card.active { border-color: #fe2c55; background-color: #fffafa; }
+
+        /* The Custom Coin Icon with Logo */
+        .coin-circle {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: inset 0 -2px 4px rgba(0,0,0,0.1);
+        }
+        .coin-logo { font-size: 16px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center">
+
+    <div class="w-full max-w-6xl bg-white flex flex-col md:flex-row shadow-xl my-4 rounded-xl overflow-hidden border border-gray-200">
+        
+        <div class="flex-1 p-10">
+            <div class="flex justify-between items-center mb-10">
+                <div class="flex items-center gap-3">
+                    <svg width="32" height="32" viewBox="0 0 448 512" fill="black"><path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31V278.2a74.62 74.62 0 1 0 52.23 71.18V0l88 0a121.18 121.18 0 0 0 1.86 22.17h0A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14Z"/></svg>
+                    <h1 class="text-2xl font-black">Get Coins</h1>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-gray-500 font-bold uppercase tracking-widest">Balance</p>
+                    <div class="flex items-center gap-2">
+                        <div class="tt-yellow w-4 h-4 rounded-full"></div>
+                        <span class="font-black text-xl text-[#face15]">999,999</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-12">
+                <p class="text-sm font-bold mb-3">Recharge for:</p>
+                <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-lg border border-gray-100">
+                    <img id="avatar" src="https://api.dicebear.com/7.x/initials/svg?seed=G" class="w-12 h-12 rounded-full bg-black border-2 border-white shadow-sm">
+                    <div class="flex-1">
+                        <input type="text" id="username-input" oninput="sync()" placeholder="Enter username..." 
+                               class="bg-transparent border-none outline-none font-bold text-lg w-full placeholder:text-gray-300">
+                        <p class="text-xs text-gray-400">Recipient will receive coins instantly</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <p class="text-sm font-bold mb-4">Select amount:</p>
+                
+                <div class="package-card p-5 flex items-center justify-between" onclick="select(this, 70, 0.74)">
+                    <div class="flex items-center gap-6">
+                        <div class="coin-circle tt-yellow"><i class="fa-brands fa-tiktok coin-logo"></i></div>
+                        <div>
+                            <p class="text-xl font-black">70</p>
+                            <p class="text-gray-400 text-sm">$0.74</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400">SELECT</span>
+                </div>
+
+                <div class="package-card p-5 flex items-center justify-between active" onclick="select(this, 700, 7.40)">
+                    <div class="flex items-center gap-6">
+                        <div class="coin-circle tt-yellow"><i class="fa-brands fa-tiktok coin-logo"></i></div>
+                        <div>
+                            <p class="text-xl font-black">700</p>
+                            <p class="text-gray-400 text-sm">$7.40</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400">SELECT</span>
+                </div>
+
+                <div class="package-card p-5 flex items-center justify-between" id="custom-trigger">
+                    <div class="flex items-center gap-6 w-full">
+                        <div class="coin-circle tt-yellow"><i class="fa-brands fa-tiktok coin-logo"></i></div>
+                        <div class="flex-1">
+                            <input type="number" id="custom-val" oninput="customInput()" placeholder="Enter custom amount" class="w-full bg-transparent outline-none font-bold text-lg placeholder:text-gray-300">
+                            <p class="text-gray-400 text-sm">Large amount supported</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar w-full md:w-[350px] p-10 flex flex-col justify-between">
+            <div>
+                <h2 class="text-xl font-black mb-8">Order Summary</h2>
+                
+                <div class="space-y-6">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500 font-medium">Account</span>
+                        <span class="font-bold" id="sum-user">Garcia14401</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500 font-medium">Coins</span>
+                        <span class="font-bold" id="sum-coins">700</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-6 border-t border-gray-100">
+                        <span class="text-lg font-black">Total</span>
+                        <span class="text-2xl font-black" id="sum-total">$7.40</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <button id="recharge-btn" onclick="execute()" class="tt-red-btn w-full py-4 rounded font-bold text-lg tracking-wide uppercase mb-6">
+                    Recharge
+                </button>
+                
+                <div class="flex items-center justify-center gap-3 opacity-30 grayscale">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" width="35">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" width="25">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" width="50">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentAmt = 700;
+
+        function sync() {
+            const val = document.getElementById('username-input').value;
+            const name = val || "Garcia14401";
+            document.getElementById('sum-user').innerText = name;
+            document.getElementById('avatar').src = `https://api.dicebear.com/7.x/initials/svg?seed=${name}`;
+        }
+
+        function select(el, amt, price) {
+            document.querySelectorAll('.package-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('custom-val').value = '';
+            
+            currentAmt = amt;
+            document.getElementById('sum-coins').innerText = amt;
+            document.getElementById('sum-total').innerText = "$" + price.toFixed(2);
+        }
+
+        function customInput() {
+            document.querySelectorAll('.package-card').forEach(c => c.classList.remove('active'));
+            document.getElementById('custom-trigger').classList.add('active');
+            
+            const val = document.getElementById('custom-val').value || 0;
+            currentAmt = val;
+            document.getElementById('sum-coins').innerText = val;
+            // Simulated pricing for custom
+            document.getElementById('sum-total').innerText = "$" + (val * 0.0105).toFixed(2);
+        }
+
+        function execute() {
+            const btn = document.getElementById('recharge-btn');
+            btn.disabled = true;
+            btn.innerText = "PROCESSING...";
+            
+            setTimeout(() => {
+                alert("Transaction Successful! " + currentAmt + " coins sent to " + document.getElementById('sum-user').innerText);
+                location.reload();
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
